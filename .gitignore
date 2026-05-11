@@ -1,0 +1,49 @@
+# Large satellite imagery files (not tracked in git)
+*.img
+*.tif
+*.tiff
+*.img.aux.xml
+*.tfw
+
+# Generated outputs (created by running the scripts)
+AOI_outputs/
+models/
+forest_dataset/
+
+# NumPy data archives (large training data)
+*.npz
+
+# Trained model weights
+*.pth
+*.pt
+*.ckpt
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.env
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temp files
+*.log
+*.tmp

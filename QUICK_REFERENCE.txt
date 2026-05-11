@@ -1,0 +1,84 @@
+===============================================================================
+FORESTGUARD - QUICK REFERENCE CARD
+===============================================================================
+
+COMPLETE COMMAND SEQUENCE (Copy-Paste Ready)
+===============================================================================
+
+# PHASE 1: BASIC DETECTION (15 minutes)
+# ========================================
+
+# Step 1: Identify bands (10 seconds)
+python 02_guess_red_nir.py
+
+# Step 2: Create comparison stack (5-10 min)
+python 03_make_prepost_stack_AOI.py
+
+# Step 3: Detect changes with NDVI (2-5 min)
+python 04_make_weak_labels_AOI.py
+
+# Step 4: Create reports (1-2 min)
+python 11_vectorize_area_report.py
+
+# Step 5: Create Google Earth map (10 sec)
+python convert_to_kml.py
+
+# ✅ STOP HERE if satisfied with NDVI detection
+
+
+# PHASE 2: AI TRAINING (1.5 hours - OPTIONAL)
+# ========================================
+
+# Step 6: Create training dataset (10-15 min)
+python 05_make_patches_npz.py
+
+# Step 7: Train AI model (1-2 hours)
+python 06_train_unet.py
+
+
+# PHASE 3: AI INFERENCE (15 minutes)
+# ========================================
+
+# Step 8: Run AI on full image (5-10 min)
+python 07_infer_full_AOI.py
+
+# Step 9: Create visualizations with bounding boxes (1-2 min)
+python 08_create_visualizations_with_bboxes.py
+
+
+===============================================================================
+FILES YOU'LL GET
+===============================================================================
+
+After PHASE 1:
+  📁 AOI_outputs/vector_report/
+     - encroachment_polygons.geojson (8,346 sites)
+     - encroachment_area_report.csv (coordinates + areas)
+     - encroachment_map.kml (Google Earth)
+
+After PHASE 3:
+  📁 AOI_outputs/visualizations/
+     - 03_detection_with_bboxes.png ⭐ (RED BOXES)
+     - 04_probability_heatmap.png ⭐ (AI confidence)
+     - 05_before_after_comparison.png ⭐ (Side-by-side)
+
+  📁 models/
+     - unet_best_v2.pth (trained AI model)
+
+===============================================================================
+TROUBLESHOOTING QUICK FIXES
+===============================================================================
+
+Error: Module not found
+Fix: pip install -r requirements.txt
+
+Error: File not found
+Fix: Make sure you ran previous steps in order
+
+Error: Out of memory
+Fix: Reduce BATCH_SIZE in training script
+
+Error: Disk space < 10GB
+Fix: Free space or change OUT_DIR to different drive
+
+===============================================================================
